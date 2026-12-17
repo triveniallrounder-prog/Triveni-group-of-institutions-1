@@ -1,0 +1,334 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    /* Typography Tokens */
+    --tg-font-primary: 'Poppins', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --tg-font-body: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+    --tg-font-size-xs: 12px;
+    --tg-font-size-sm: 14px;
+    --tg-font-size-md: 16px;
+    --tg-font-size-lg: 18px;
+    --tg-font-size-xl: 20px;
+    --tg-font-size-2xl: 24px;
+    --tg-font-size-3xl: 30px;
+    --tg-font-size-4xl: 48px;
+    --tg-line-height-base: 24px;
+
+    /* Brand & Semantic Color Tokens (Light Canvas) */
+    --tg-brand-navy: #0a2463;
+    --tg-brand-gold: #d4af37;
+    --tg-brand-obsidian: #000000;
+    --tg-brand-coral: oklab(0.637009 0.214185 0.101411 / 0.9);
+
+    --tg-color-text-primary: #0a2463;
+    --tg-color-text-body: #1e293b;
+    --tg-color-text-secondary: #475569;
+    --tg-color-text-tertiary: rgba(10, 36, 99, 0.68);
+    --tg-color-text-inverse: #ffffff;
+    --tg-color-text-inverse-muted: oklab(0.999994 0.0000455677 0.0000200868 / 0.78);
+
+    --tg-color-surface-canvas: #f8fafc;
+    --tg-color-surface-card: #ffffff;
+    --tg-color-surface-base: #000000;
+    --tg-color-surface-muted: #d4af37;
+    --tg-color-surface-raised: oklab(0.637009 0.214185 0.101411 / 0.9);
+
+    --tg-color-border-default: #e5e7eb;
+    --tg-color-border-muted: lab(91.6229 -0.159115 -2.26791);
+    --tg-color-border-strong: lab(73.2933 5.13336 62.8198 / 0.5);
+
+    /* Spacing Scale Tokens */
+    --tg-space-1: 4px;
+    --tg-space-2: 8px;
+    --tg-space-3: 12px;
+    --tg-space-4: 16px;
+    --tg-space-5: 20px;
+    --tg-space-6: 24px;
+    --tg-space-7: 32px;
+    --tg-space-8: 40px;
+
+    /* Radius, Shadow & Motion Tokens */
+    --tg-radius-xs: 8px;
+    --tg-radius-sm: 12px;
+    --tg-radius-pill: 9999px;
+    --tg-shadow-1: 0px 1px 2px 0px rgba(0, 0, 0, 0.05);
+    --tg-shadow-2: 0px 10px 15px -3px rgba(0, 0, 0, 0.1), 0px 4px 6px -4px rgba(0, 0, 0, 0.1);
+    --tg-shadow-3: 0px 10px 15px -3px oklab(0.766531 -0.00256932 0.138662 / 0.3), 0px 4px 6px -4px oklab(0.766531 -0.00256932 0.138662 / 0.3);
+    --tg-shadow-4: 0px 10px 15px -3px oklab(0.287731 -0.0128298 -0.1152 / 0.2), 0px 4px 6px -4px oklab(0.287731 -0.0128298 -0.1152 / 0.2);
+    --tg-motion-instant: 150ms;
+    --tg-motion-fast: 300ms;
+
+    /* Legacy variable aliases for backward compatibility */
+    --font-heading: var(--tg-font-primary);
+    --font-body: var(--tg-font-body);
+    --color-bg: var(--tg-color-surface-card);
+    --color-bg-subtle: var(--tg-color-surface-canvas);
+    --color-text: var(--tg-color-text-primary);
+    --color-muted: var(--tg-color-text-secondary);
+    --color-primary: var(--tg-brand-navy);
+    --color-secondary: var(--tg-brand-gold);
+    --color-accent: #047857;
+    --color-border: var(--tg-color-border-default);
+    --color-card: var(--tg-color-surface-card);
+  }
+
+  .dark {
+    --tg-color-text-primary: #ffffff;
+    --tg-color-text-body: #e2e8f0;
+    --tg-color-text-secondary: #cbd5e1;
+    --tg-color-text-tertiary: oklab(0.999994 0.0000455678 0.0000200868 / 0.72);
+    --tg-color-text-inverse: #0a2463;
+    --tg-color-text-inverse-muted: rgba(10, 36, 99, 0.78);
+
+    --tg-color-surface-canvas: #000000;
+    --tg-color-surface-card: #091124;
+    --tg-color-border-default: rgba(229, 231, 235, 0.16);
+    --tg-color-border-muted: rgba(229, 231, 235, 0.12);
+    --tg-color-border-strong: lab(73.2933 5.13336 62.8198 / 0.5);
+
+    --color-bg: #000000;
+    --color-bg-subtle: #060b19;
+    --color-text: #ffffff;
+    --color-muted: #cbd5e1;
+    --color-primary: #d4af37;
+    --color-secondary: #d4af37;
+    --color-accent: #34d399;
+    --color-border: rgba(229, 231, 235, 0.16);
+    --color-card: #091124;
+  }
+
+  body {
+    font-family: var(--tg-font-body);
+    font-size: var(--tg-font-size-md);
+    line-height: var(--tg-line-height-base);
+    color: var(--tg-color-text-body);
+    background-color: var(--tg-color-surface-canvas);
+  }
+
+  h1, h2, h3, h4, h5, h6, .font-heading {
+    font-family: var(--tg-font-primary);
+  }
+
+  /* WCAG 2.2 AA Keyboard-First Focus-Visible Standard */
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible,
+  [role="button"]:focus-visible,
+  [role="tab"]:focus-visible {
+    outline: 2px solid var(--tg-brand-gold);
+    outline-offset: 2px;
+  }
+}
+
+/* Glassmorphism utility */
+.glass-nav {
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+/* Lightbox animation */
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.96); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.animate-lightbox {
+  animation: fadeIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Subtle Ken Burns backdrop motion */
+@keyframes kenBurns {
+  0% { transform: scale(1.03) translate3d(0, 0, 0); }
+  50% { transform: scale(1.09) translate3d(-1%, -0.8%, 0); }
+  100% { transform: scale(1.03) translate3d(0, 0, 0); }
+}
+
+.animate-ken-burns {
+  animation: kenBurns 24s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* Floating ambient aurora blobs */
+@keyframes auroraDrift {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  33% { transform: translate3d(28px, -18px, 0) scale(1.08); }
+  66% { transform: translate3d(-20px, 22px, 0) scale(0.94); }
+}
+
+@keyframes auroraDriftReverse {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  33% { transform: translate3d(-26px, 20px, 0) scale(0.95); }
+  66% { transform: translate3d(22px, -24px, 0) scale(1.07); }
+}
+
+.animate-aurora {
+  animation: auroraDrift 16s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-aurora-reverse {
+  animation: auroraDriftReverse 20s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* Orbital rings for Triveni Overseas */
+@keyframes orbitSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.animate-orbit-slow {
+  animation: orbitSpin 50s linear infinite;
+  will-change: transform;
+}
+
+.animate-orbit-reverse {
+  animation: orbitSpin 38s linear infinite reverse;
+  will-change: transform;
+}
+
+/* Diagonal metallic shimmer sweep on premium buttons */
+.btn-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-shimmer::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(
+    110deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.28) 50%,
+    transparent 100%
+  );
+  transform: skewX(-20deg);
+  transition: none;
+  pointer-events: none;
+}
+
+.btn-shimmer:hover::after {
+  left: 140%;
+  transition: left 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Loading skeleton shimmer */
+@keyframes shimmerSlide {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+.skeleton-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.skeleton-shimmer::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.35),
+    transparent
+  );
+  animation: shimmerSlide 1.3s infinite;
+}
+
+.dark .skeleton-shimmer::after {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.08),
+    transparent
+  );
+}
+
+/* Subtle WhatsApp ripple ring */
+@keyframes rippleOut {
+  0% { transform: scale(1); opacity: 0.55; }
+  100% { transform: scale(1.65); opacity: 0; }
+}
+
+.animate-ripple {
+  animation: rippleOut 2.4s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+/* Smooth diagonal light-beam sweep for hero & modal overlays */
+@keyframes overlaySweep {
+  0%, 100% { transform: translate3d(-22%, -6%, 0) rotate(-12deg) scale(1); opacity: 0.18; }
+  50% { transform: translate3d(22%, 6%, 0) rotate(-8deg) scale(1.08); opacity: 0.38; }
+}
+
+.animate-overlay-sweep {
+  animation: overlaySweep 14s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+/* Gentle radial glow pulse inside modal / lightbox / preloader overlays */
+@keyframes haloPulse {
+  0%, 100% { transform: scale(0.94); opacity: 0.32; }
+  50% { transform: scale(1.08); opacity: 0.62; }
+}
+
+.animate-halo-pulse {
+  animation: haloPulse 4.5s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+/* Diagonal glass sheen hover overlay on gallery & showcase cards */
+.overlay-card-sheen {
+  position: relative;
+  overflow: hidden;
+}
+
+.overlay-card-sheen::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(212, 175, 55, 0.14) 48%,
+    rgba(255, 255, 255, 0.22) 52%,
+    transparent 78%
+  );
+  transform: translate3d(-115%, 0, 0);
+  transition: transform 0.75s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s ease;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.overlay-card-sheen:hover::after {
+  transform: translate3d(115%, 0, 0);
+  opacity: 1;
+}
+
+/* Accessibility: respect reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  .animate-ken-burns,
+  .animate-aurora,
+  .animate-aurora-reverse,
+  .animate-orbit-slow,
+  .animate-orbit-reverse,
+  .animate-ripple,
+  .animate-overlay-sweep,
+  .animate-halo-pulse,
+  .skeleton-shimmer::after {
+    animation: none !important;
+  }
+  .btn-shimmer::after,
+  .overlay-card-sheen::after {
+    display: none;
+  }
+}
+
