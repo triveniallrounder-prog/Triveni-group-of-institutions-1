@@ -3,7 +3,6 @@ import express from 'express';
 import path from 'node:path';
 import fs from 'node:fs';
 import helmet from 'helmet';
-import { createServer as createViteServer } from 'vite';
 import { initDatabaseSchema, UPLOAD_DIR } from './server/db.ts';
 import { publicRouter } from './server/routes/public.ts';
 import { authRouter } from './server/routes/auth.ts';
@@ -49,12 +48,18 @@ async function startServer() {
   app.use('/api/admin/media', mediaRouter);
   app.use('/api/admin', adminRouter);
 
+  // Health check endpoint for deployment readiness probes
+  app.get('/api/health', (_req, res) => {
+    res.json({ ok: true, mode: isProd ? 'production' : 'development' });
+  });
+
   // Return JSON 404 for unknown /api/* routes (never fall through to HTML)
   app.use('/api', (_req, res) => {
     res.status(404).json({ error: 'API endpoint not found.' });
   });
 
   if (!isProd) {
+    const { createServer: createViteServer } = await import('vite');
     const vite = await createViteServer({
       server: {
         middlewareMode: true,
